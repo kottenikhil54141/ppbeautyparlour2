@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PP Beauty Parlour</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand"><h2>PP Beauty Parlour</h2></div>
+      <div class="nav-menu">
+        <a href="#" class="nav-link" data-route="homePage">Home</a>
+        <a href="#" class="nav-link" data-route="servicesPage">Services</a>
+        <a href="#" class="nav-link" data-route="dashboardPage">Dashboard</a>
+        <a href="#" class="nav-link" data-route="adminLoginPage">Admin</a>
+      </div>
+
+      <div class="nav-auth">
+        <button id="loginBtn" class="btn btn--outline">Login</button>
+        <button id="signupBtn" class="btn btn--primary">Sign Up</button>
+
+        <div id="userMenu" class="user-menu hidden">
+          <div class="dropdown">
+            <span id="userName"></span>
+            <button id="logoutBtn" class="btn btn--outline">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Pages -->
+  <main>
+    <!-- Home -->
+    <section id="homePage" class="page active">
+      <header class="hero">
+        <div class="hero-content">
+          <h1 class="hero-title">Hair, Beauty & Wellness</h1>
+          <p class="hero-subtitle">Discover our professional beauty services for men and women</p>
+          <div class="service-selection">
+            <button class="service-btn female-service" id="femaleBtn">
+              <div class="service-icon">🌹</div>
+              <h3>Female Services</h3>
+              <p>Rose theme</p>
+            </button>
+            <button class="service-btn male-service" id="maleBtn">
+              <div class="service-icon">💙</div>
+              <h3>Male Services</h3>
+              <p>Blue theme</p>
+            </button>
+          </div>
+        </div>
+      </header>
+    </section>
+
+    <!-- Services -->
+    <section id="servicesPage" class="page hidden">
+      <div class="services-header">
+        <h2 id="servicesTitle">Services</h2>
+      </div>
+      <div id="servicesGrid" class="services-grid"></div>
+    </section>
+
+    <!-- Service detail + booking -->
+    <section id="serviceDetailPage" class="page hidden">
+      <div class="service-detail">
+        <button id="backToServices" class="btn btn--outline">← Back</button>
+        <div class="service-detail-content">
+          <div class="service-image"><img id="detailImage" src="" alt="Service"/></div>
+          <div class="service-info">
+            <h2 id="detailName"></h2>
+            <div class="service-price" id="detailPrice"></div>
+            <div class="service-duration" id="detailDuration"></div>
+            <p id="detailDescription"></p>
+            <button id="bookNowBtn" class="btn btn--primary">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="bookingPage" class="page hidden">
+      <div class="booking-container">
+        <div class="booking-grid">
+          <div class="booking-section">
+            <h3>Selected Service</h3>
+            <div class="selected-service">
+              <p><strong id="selName"></strong></p>
+              <p id="selDuration"></p>
+              <p id="selPrice"></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Date</label>
+              <input id="bookingDate" type="date" class="form-control"/>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Time</label>
+              <div id="timeSlots" class="time-slots"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Payment Method</label>
+              <div id="paymentMethods" class="payment-methods"></div>
+            </div>
+
+            <button id="confirmBookingBtn" class="btn btn--primary btn--full-width">Confirm Booking</button>
+          </div>
+
+          <div class="booking-summary">
+            <h3>Total</h3>
+            <div class="total-amount"><h3 id="totalAmount">₹0</h3></div>
+            <p>Secure UPI / Cash on Visit</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Dashboard -->
+    <section id="dashboardPage" class="page hidden">
+      <div class="dashboard-container">
+        <div class="dashboard-header">
+          <h2>My Bookings</h2>
+        </div>
+        <div id="userBookings" class="bookings-list"></div>
+        <p id="userBookingsEmpty" class="color-muted hidden">Book your first appointment to see it here!</p>
+      </div>
+    </section>
+
+    <!-- Auth: Login -->
+    <section id="loginPage" class="page hidden">
+      <div class="auth-container">
+        <div class="auth-card">
+          <h2>Login</h2>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input id="loginEmail" type="email" class="form-control" placeholder="email@example.com"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input id="loginPassword" type="password" class="form-control" placeholder="••••••••"/>
+          </div>
+          <button id="doLogin" class="btn btn--primary btn--full-width">Login</button>
+          <div class="auth-switch">Don't have an account? <a id="toSignup" href="#">Sign up</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auth: Signup -->
+    <section id="signupPage" class="page hidden">
+      <div class="auth-container">
+        <div class="auth-card">
+          <h2>Sign Up</h2>
+          <div class="form-group"><label class="form-label">Name</label><input id="suName" class="form-control"/></div>
+          <div class="form-group"><label class="form-label">Email</label><input id="suEmail" type="email" class="form-control"/></div>
+          <div class="form-group"><label class="form-label">Phone</label><input id="suPhone" class="form-control"/></div>
+          <div class="form-group"><label class="form-label">Password</label><input id="suPass" type="password" class="form-control"/></div>
+          <button id="doSignup" class="btn btn--primary btn--full-width">Create Account</button>
+          <div class="auth-switch">Already have an account? <a id="toLogin" href="#">Login</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Login -->
+    <section id="adminLoginPage" class="page hidden">
+      <div class="auth-container">
+        <div class="auth-card">
+          <h2>Admin Login</h2>
+          <div class="form-group">
+            <label class="form-label">Admin Email</label>
+            <input id="adminEmail" type="email" class="form-control"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input id="adminPassword" type="password" class="form-control" />
+          </div>
+          <button id="doAdminLogin" class="btn btn--primary btn--full-width">Login as Admin</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="adminPage" class="page hidden">
+      <div class="admin-container">
+        <div class="admin-header">
+          <h2>Admin Dashboard</h2>
+          <div>
+            <button id="adminLogout" class="btn btn--outline">Logout Admin</button>
+          </div>
+        </div>
+
+        <div class="admin-stats">
+          <div class="stat-card">
+            <h3 id="statTotalBookings">0</h3>
+            <p>Total Bookings</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="statToday">0</h3>
+            <p>Today's Bookings</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="statRevenue">₹0</h3>
+            <p>Total Revenue</p>
+          </div>
+        </div>
+
+        <div class="dashboard-tabs">
+          <button class="tab-btn active" data-tab="tabBookings">Bookings</button>
+          <button class="tab-btn" data-tab="tabUsers">Users</button>
+          <button class="tab-btn" data-tab="tabSettings">Settings</button>
+        </div>
+
+        <div id="tabBookings" class="tab-pane">
+          <div id="adminBookings" class="bookings-table"></div>
+        </div>
+
+        <div id="tabUsers" class="tab-pane hidden">
+          <div id="adminUsers" class="bookings-table"></div>
+        </div>
+
+        <div id="tabSettings" class="tab-pane hidden">
+          <div class="card">
+            <div class="card__body">
+              <h3>Site Appearance</h3>
+              <p class="mb-8">Toggle global text color to black for the entire site.</p>
+              <label class="form-label">Text Color</label>
+              <div class="flex gap-16 items-center">
+                <button id="applyBlackText" class="btn btn--primary">Apply Black Text</button>
+                <button id="resetTextColor" class="btn btn--outline">Reset Theme Text</button>
+              </div>
+              <p class="mt-8 color-muted">This setting is saved in the browser and persists across reloads.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div id="loading" class="loading-overlay hidden">
+    <div class="loading-spinner"></div>
+    <p>Processing your request...</p>
+  </div>
+
+  <div id="successModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Success</h3>
+      <p>Your appointment has been successfully booked.</p>
+      <button class="btn btn--primary" data-close-modal>OK</button>
+    </div>
+  </div>
+
+  <div id="errorModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Error</h3>
+      <p>Something went wrong. Please try again.</p>
+      <button class="btn btn--primary" data-close-modal>OK</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
